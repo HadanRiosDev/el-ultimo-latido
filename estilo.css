@@ -353,42 +353,37 @@ p { margin: 0 0 1rem; }
 /* ---------- Jefes ---------- */
 .jefes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 540px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
   gap: 2rem;
 }
-.jefe {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 1.2rem;
-  align-items: center;
-  padding: 1rem 1.3rem 1rem 1rem;
-}
+.jefe { display: flex; flex-direction: column; gap: 1.1rem; padding: 1rem 1rem 1.4rem; }
+.jefe > div:last-child { padding: 0 0.4rem; }
 .escenario {
   position: relative;
-  width: 200px;
-  height: 240px;
+  width: 100%;
+  height: 440px;
   overflow: hidden;
   background:
     radial-gradient(ellipse at 50% 88%, rgba(163, 48, 42, 0.32), transparent 55%),
     radial-gradient(ellipse at 50% 92%, rgba(0, 0, 0, 0.7) 0 18%, transparent 19%),
     var(--tinta);
 }
-/* Hoja recortada: una dirección, 8 fotogramas en fila.
-   --f: tamaño del fotograma; --s: escala entera; --x/--y: desplazamiento para centrar la figura. */
+/* Fotogramas en fila (tools/pixel/arte_web.js). --w y --h: tamaño del fotograma; --n: cuántos; siempre al doble. */
 .sprite {
   position: absolute;
-  left: calc(var(--x) * 1px);
-  top: calc(var(--y) * 1px);
-  width: calc(var(--f) * var(--s) * 1px);
-  height: calc(var(--f) * var(--s) * 1px);
+  left: 50%;
+  bottom: 6%;
+  width: calc(var(--w) * 2px);
+  height: calc(var(--h) * 2px);
+  margin-left: calc(var(--w) * -1px);
   background-image: var(--hoja);
   background-repeat: no-repeat;
-  background-size: calc(var(--f) * var(--s) * 8px) calc(var(--f) * var(--s) * 1px);
-  animation: fotogramas var(--dur, 0.8s) steps(8) infinite;
+  background-size: calc(var(--w) * var(--n) * 2px) calc(var(--h) * 2px);
+  animation: fotogramas var(--dur, 1s) steps(var(--n)) infinite;
 }
 @keyframes fotogramas {
   from { background-position: 0 0; }
-  to { background-position: calc(var(--f) * var(--s) * -8px) 0; }
+  to { background-position: calc(var(--w) * var(--n) * -2px) 0; }
 }
 .jefe--oculto .sprite { filter: brightness(0) drop-shadow(0 0 6px rgba(163, 48, 42, 0.9)); }
 .jefe__lugar {
@@ -408,7 +403,7 @@ p { margin: 0 0 1rem; }
   margin-top: 3rem;
 }
 .criatura { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1.4rem 0.8rem 0.8rem; max-width: 560px; }
-.criatura .escenario { width: 160px; height: 160px; flex: none; }
+.criatura .escenario { width: 180px; height: 180px; flex: none; }
 .criatura p { margin: 0.2rem 0 0; color: var(--hueso-tenue); font-size: 1.02rem; line-height: 1.45; }
 
 /* ---------- Armas ---------- */
@@ -457,8 +452,8 @@ p { margin: 0 0 1rem; }
   position: relative;
   display: grid;
   place-items: center;
-  width: 120px;
-  height: 64px;
+  width: 124px;
+  height: 132px;
   background: var(--tinta);
   box-shadow: inset 0 0 0 2px var(--tinta-3);
 }
@@ -543,7 +538,7 @@ p { margin: 0 0 1rem; }
   .seccion { padding-top: 4.5rem; }
 }
 @media (max-width: 460px) {
-  .jefe { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .jefe { text-align: center; }
   .criatura { flex-direction: column; text-align: center; padding: 1rem; }
   body { font-size: 1.1rem; }
 }
